@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <!-- Only add domain-config entries here if you need to test with local development servers -->
+    <!-- For production, the base-config above enforces HTTPS -->
+</network-security-config>

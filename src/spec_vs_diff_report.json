@@ -1,0 +1,59 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T12:39:43.020Z",
+  "summary": "Diff focuses on making the Android wrapper buildable via Gradle (adds Gradle wrapper scripts, adds ProGuard rules, and updates the Android app’s Gradle configuration). However, the diff does not provide evidence that a release APK was actually produced or that the built APK was validated to install/launch and load the configured PWA URL.",
+  "missing_requirements": [
+    {
+      "id": "REQ-11",
+      "requirement": "Running `./gradlew assembleRelease` from `frontend/android` completes successfully.",
+      "reason": "The diff adds Gradle wrapper scripts and modifies build configuration, but contains no evidence (logs, CI config, or documented verification) that `assembleRelease` was run and completed successfully.",
+      "evidence": [
+        "frontend/android/gradlew",
+        "frontend/android/gradlew.bat",
+        "frontend/android/app/build.gradle"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "A release APK is produced under the standard Gradle outputs directory (e.g., `frontend/android/app/build/outputs/apk/release/`).",
+      "reason": "No release artifact paths or generated APK outputs are shown in the diff; only source/config files are changed/added.",
+      "evidence": [
+        "frontend/android/app/build.gradle"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "The generated APK installs and launches on an Android device/emulator and loads the configured PWA URL in the WebView (as currently set in `frontend/android/app/src/main/java/com/vibrationpatterns/MainActivity.kt`).",
+      "reason": "The diff summary does not include any evidence of runtime validation (install/launch test) and does not show `MainActivity.kt`, so the WebView URL behavior cannot be verified from the provided changes.",
+      "evidence": [
+        "frontend/android/app/build.gradle"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Project metadata/state tracking updates unrelated to producing a release APK (updates to `project_state.json`).",
+      "reason": "REQ-11 is about producing a buildable release APK; updating project state/feature catalog is not requested in the BuildRequest.",
+      "evidence": [
+        "project_state.json"
+      ]
+    },
+    {
+      "description": "Updating `frontend-file-summaries.txt` with extensive descriptions of PWA install UI, shape grid, service worker, etc.",
+      "reason": "The BuildRequest explicitly lists adding new in-app features/UI as non-goals; while this file is only a summary, modifying it is not required to satisfy REQ-11 and is not requested.",
+      "evidence": [
+        "frontend-file-summaries.txt"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/android/app/build.gradle",
+    "frontend/android/app/proguard-rules.pro",
+    "frontend/android/gradlew",
+    "frontend/android/gradlew.bat",
+    "project_state.json"
+  ]
+}

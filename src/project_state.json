@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Convert the existing shape-touch vibration pattern web app into a downloadable Android app (APK) by wrapping it in an Android WebView and producing an Android build.",
+  "architectural_notes": [
+    "Plan to package the web app as an Android APK using an Android WebView wrapper and provide an Android Studio/Gradle build.",
+    "User confirmed to proceed with packaging the Android-ready WebView build into an installable APK (initiate APK generation step).",
+    "User confirmed to proceed with packaging the app into the final downloadable APK; APK build/package step started."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-a-responsive-mobile-first-ui-that-displays-a-set-of-basic-geometric-shape-images-e-g-circle-square-triangle-hexagon-that-can-be-touched-tapped",
+      "title": "Implement a responsive mobile-first UI that displays a set of basic geometric shape images (e.g., circle, square, triangle, hexagon) that can be touched/tapped.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-when-the-user-touches-taps-a-shape-image-generate-a-vibration-pattern-and-attempt-to-play-it-using-the-web-vibration-api-navigator-vibrate-provide-clear-on-screen-feedback-about-whether-vibration-was-triggered-or-unsupported",
+      "title": "When the user touches/taps a shape image, generate a vibration pattern and attempt to play it using the Web Vibration API (`navigator.vibrate`). Provide clear on-screen feedback about whether vibration was triggered or unsupported.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-controls-to-stop-vibration-playback-and-to-replay-the-last-generated-pattern",
+      "title": "Add basic controls to stop vibration playback and to replay the last-generated pattern.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-a-cohesive-visual-theme-colors-typography-spacing-button-shape-states-consistently-across-the-app",
+      "title": "Define and apply a cohesive visual theme (colors, typography, spacing, button/shape states) consistently across the app.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-required-generated-shape-images-as-static-assets-under-frontend-public-assets-generated-and-render-them-in-the-shape-selector-ui",
+      "title": "Add the required generated shape images as static assets under `frontend/public/assets/generated` and render them in the shape selector UI.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-progressive-web-app-pwa-support-so-the-vibration-web-app-can-be-installed-on-android-and-other-platforms-via-the-browser-s-add-to-home-screen-install-app-flow-including-a-web-app-manifest-with-name-short-name-start-url-display-standalone-theme-color-background-color-and-app-icons",
+      "title": "Add Progressive Web App (PWA) support so the vibration web app can be installed on Android (and other platforms) via the browser’s “Add to Home screen / Install app” flow, including a web app manifest with name, short_name, start_url, display=standalone, theme_color/background_color, and app icons.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-minimal-offline-first-service-worker-setup-suitable-for-a-static-react-app-so-the-installed-pwa-can-launch-reliably-and-ensure-updates-are-picked-up-on-refresh-reopen-without-breaking-navigation",
+      "title": "Add a minimal offline-first service worker setup suitable for a static React app so the installed PWA can launch reliably, and ensure updates are picked up on refresh/reopen without breaking navigation.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-clear-in-app-ui-copy-that-explains-how-to-install-the-app-on-android-chrome-and-ios-safari-using-the-platform-s-install-add-to-home-screen-flow-and-include-a-visible-install-action-when-installation-prompting-is-available",
+      "title": "Add clear in-app UI copy that explains how to install the app on Android (Chrome) and iOS (Safari) using the platform’s install/add-to-home-screen flow, and include a visible “Install” action when installation prompting is available.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-an-installable-android-apk-by-wrapping-the-existing-deployed-react-pwa-vibration-patterns-inside-a-single-activity-android-webview-container-so-the-app-can-be-installed-and-launched-like-a-native-android-application",
+      "title": "Generate an installable Android APK by wrapping the existing deployed React PWA (Vibration Patterns) inside a single-activity Android WebView container, so the app can be installed and launched like a native Android application.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-a-single-clear-set-of-build-run-instructions-english-for-producing-the-apk-locally-e-g-open-in-android-studio-build-steps-where-to-find-the-apk-output",
+      "title": "Provide a single, clear set of build/run instructions (English) for producing the APK locally (e.g., open in Android Studio, build steps, where to find the APK output).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-a-final-installable-android-apk-from-the-existing-android-webview-wrapper-project-under-frontend-android-ensuring-the-project-builds-successfully-via-gradle-and-producing-a-release-apk-output-suitable-for-download-testing",
+      "title": "Generate a final installable Android APK from the existing Android WebView wrapper project under `frontend/android`, ensuring the project builds successfully via Gradle and producing a release APK output suitable for download/testing.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build an Android app in Java where touching a basic geometric shape image on screen triggers generation/playback of a mobile vibration pattern.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Create a downloadable Android APK by wrapping the existing web app in an Android WebView and generating the Android build/project.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Touch geometric shapes to generate and play vibration patterns (mobile web)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

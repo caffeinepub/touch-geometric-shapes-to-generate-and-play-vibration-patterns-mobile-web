@@ -1,0 +1,55 @@
+{
+  "kind": "build_request",
+  "title": "Package the Android WebView wrapper into a final downloadable APK",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "text": "Generate a final installable Android APK from the existing Android WebView wrapper project under `frontend/android`, ensuring the project builds successfully via Gradle and producing a release APK output suitable for download/testing.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-2",
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "The draft looks ready — want me to package it into the final downloadable APK now?",
+          "yes",
+          "Got it — starting the build now."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Running `./gradlew assembleRelease` from `frontend/android` completes successfully.",
+        "A release APK is produced under the standard Gradle outputs directory (e.g., `frontend/android/app/build/outputs/apk/release/`).",
+        "The generated APK installs and launches on an Android device/emulator and loads the configured PWA URL in the WebView (as currently set in `frontend/android/app/src/main/java/com/vibrationpatterns/MainActivity.kt`)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify files under the immutable frontend paths listed in SYSTEM_CONTEXT (e.g., `frontend/src/hooks/useInternetIdentity.ts`, `frontend/src/hooks/useActor.ts`, `frontend/src/main.tsx`, `frontend/src/components/ui`).",
+    "Keep backend as a single Motoko actor; only add a migration if existing stable state would be changed (not expected for this request).",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "Adding new in-app features to the React PWA (shapes, vibration logic, install UI).",
+    "Changing authentication or adding third-party auth providers.",
+    "Implementing a native Android UI for shapes/vibration (the app remains a WebView wrapper).",
+    "Configuring app signing/Play Store publishing beyond producing a buildable release APK."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

@@ -1,2 +1,3 @@
-# touch-geometric-shapes-to-generate-and-play-vibration-patterns-mobile-web
-Exported from Caffeine project: Touch geometric shapes to generate and play vibration patterns (mobile web)
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

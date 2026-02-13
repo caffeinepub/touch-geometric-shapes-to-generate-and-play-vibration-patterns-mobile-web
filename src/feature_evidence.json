@@ -1,0 +1,26 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-generate-a-final-installable-android-apk-from-the-existing-android-webview-wrapper-project-under-frontend-android-ensuring-the-project-builds-successfully-via-gradle-and-producing-a-release-apk-output-suitable-for-download-testing",
+      "featureTitle": "Generate a final installable Android APK from the existing Android WebView wrapper project under `frontend/android`, ensuring the project builds successfully via Gradle and producing a release APK output suitable for download/testing.",
+      "files": [
+        "frontend/android/app/build.gradle",
+        "frontend/android/app/proguard-rules.pro",
+        "frontend/android/gradlew",
+        "frontend/android/gradlew.bat"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

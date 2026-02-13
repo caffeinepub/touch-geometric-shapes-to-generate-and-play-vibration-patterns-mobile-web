@@ -1,0 +1,43 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Produce a buildable Android release APK from the existing WebView wrapper",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "summary": "Ensure the Android WebView wrapper under frontend/android can build a release APK via Gradle and produce an installable output for download/testing.",
+      "acceptanceCriteria": [
+        "Running `./gradlew assembleRelease` from `frontend/android` completes successfully.",
+        "A release APK is produced under the standard Gradle outputs directory (e.g., `frontend/android/app/build/outputs/apk/release/`).",
+        "The generated APK installs and launches on an Android device/emulator and loads the configured PWA URL in the WebView (as currently set in `frontend/android/app/src/main/java/com/vibrationpatterns/MainActivity.kt`)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/android/gradlew",
+          "operation": "create",
+          "description": "Add the Gradle wrapper Unix shell script so `./gradlew assembleRelease` can be executed from `frontend/android` without requiring a system-wide Gradle install."
+        },
+        {
+          "path": "frontend/android/gradlew.bat",
+          "operation": "create",
+          "description": "Add the Gradle wrapper Windows script to keep the Android project wrapper-complete and ensure consistent Gradle invocations across environments."
+        },
+        {
+          "path": "frontend/android/app/proguard-rules.pro",
+          "operation": "create",
+          "description": "Add the ProGuard rules file referenced by the release build type so Gradle release builds do not fail due to a missing configuration file."
+        },
+        {
+          "path": "frontend/android/app/build.gradle",
+          "operation": "modify",
+          "description": "Adjust release build configuration to reliably produce an installable release APK for testing (e.g., ensure the release build has a signing configuration appropriate for local testing and that referenced build files exist)."
+        },
+        {
+          "path": "frontend/android/README.md",
+          "operation": "modify",
+          "description": "Update build instructions to explicitly document running `./gradlew assembleRelease`, where to find the generated APK under `frontend/android/app/build/outputs/apk/release/`, and basic install/testing steps (including verifying the PWA URL configured in `MainActivity.kt`)."
+        }
+      ]
+    }
+  ]
+}
